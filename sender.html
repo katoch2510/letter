@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Letter ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Floating background shapes */
+        .bg-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #555;
+            font-size: 1.05rem;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 117, 140, 0.2);
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        textarea:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #ff758c;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 0 4px rgba(255, 117, 140, 0.15);
+            transform: translateY(-2px);
+        }
+
+        textarea::placeholder {
+            color: #aaa;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        input[type="file"] {
+            cursor: pointer;
+        }
+
+        .file-name {
+            display: inline-block;
+            margin-top: 8px;
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 117, 140, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ff758c;
+            border: 2px solid #ff758c;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(-1px);
+        }
+
+        .result-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        .result-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .link-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .link-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .link-text {
+            flex: 1;
+            color: #667eea;
+            font-size: 0.8rem;
+            font-weight: 500;
+            word-break: break-all;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+            max-height: 100px;
+            overflow-y: auto;
+            user-select: all;
+            cursor: pointer;
+        }
+
+        .link-text:hover {
+            background: #e9ecef;
+        }
+
+        .btn-copy {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-copy:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .copy-success {
+            color: #2ecc71;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .preview {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 10px;
+            border: 1px solid #e0e0e0;
+            max-height: 150px;
+            overflow: auto;
+        }
+
+        .preview img {
+            max-width: 100%;
+            max-height: 100px;
+            border-radius: 8px;
+            margin-right: 10px;
+        }
+
+        .preview audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .link-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-copy {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            opacity: 0.6;
+            animation: pulse 1.5s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Shapes -->
+    <div class="bg-shape" style="width: 350px; height: 350px; top: -100px; left: -100px; animation-duration: 15s;">
+    </div>
+    <div class="bg-shape"
+        style="width: 250px; height: 250px; bottom: -50px; right: -50px; animation-duration: 12s; animation-delay: 2s; background: rgba(255, 117, 140, 0.15);">
+    </div>
+    <div class="bg-shape"
+        style="width: 150px; height: 150px; top: 40%; left: 10%; animation-duration: 18s; animation-delay: 1s;"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>💌 Create a Letter</h1>
+            <p>Write your heart's message and share it with someone special</p>
+        </div>
+
+        <div class="form-group">
+            <label for="message">✍️ Your Message</label>
+            <textarea id="message"
+                placeholder="Write your heartfelt message here... Tell them how you feel, share your dreams together, and express your love..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="image">🌹 Upload Image (optional)</label>
+            <div class="file-input-wrapper">
+                <input type="file" id="image" accept="image/*">
+            </div>
+            <div class="file-name" id="imageName"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="audio">🎵 Upload Background Music (optional)</label>
+            <div class="file-input-wrapper">
+                <input type="file" id="audio" accept="audio/*">
+            </div>
+            <div class="file-name" id="audioName"></div>
+
+            <!-- Audio Trim UI -->
+            <div id="audioTrimUI"
+                style="display: none; margin-top: 15px; background: rgba(255,255,255,0.6); padding: 15px; border-radius: 12px; border: 1px solid rgba(255, 117, 140, 0.2);">
+                <label
+                    style="font-size: 0.9rem; color: #ff758c; margin-bottom: 5px; font-weight: 600; display: block;">🎵
+                    Preview & Select Portion:</label>
+                <audio id="audioPreview" controls
+                    style="width: 100%; height: 40px; margin-bottom: 15px; border-radius: 8px;"></audio>
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <span style="font-size: 0.8rem; color: #666; display: block; margin-bottom: 3px;">Start Time
+                            (sec)</span>
+                        <input type="number" id="startTime" min="0" step="1" placeholder="e.g. 15"
+                            style="padding: 10px; width: 100%; font-size: 0.9rem;">
+                    </div>
+                    <div style="flex: 1;">
+                        <span style="font-size: 0.8rem; color: #666; display: block; margin-bottom: 3px;">End Time
+                            (sec)</span>
+                        <input type="number" id="endTime" min="0" step="1" placeholder="Optional"
+                            style="padding: 10px; width: 100%; font-size: 0.9rem;">
+                    </div>
+                </div>
+                <p style="font-size: 0.75rem; color: #888; margin-top: 10px;">Leave blank to play the whole song. Use
+                    the player above to find the exact times.</p>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="generateLink()">Generate Link 🔗</button>
+            <button class="btn-secondary" onclick="clearForm()">Clear</button>
+        </div>
+
+        <div class="result-section" id="resultSection">
+            <h3>✨ Your Link is Ready!</h3>
+            <div class="link-box">
+                <div class="link-display">
+                    <span class="link-text" id="linkText"></span>
+                    <button class="btn-copy" onclick="copyLink()">📋 Copy</button>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <button class="btn-secondary" onclick="selectLink()"
+                        style="font-size: 0.8rem; padding: 6px 12px;">Select All</button>
+                    <span id="linkLength" style="font-size: 0.8rem; color: #666;"></span>
+                    <span style="font-size: 0.8rem; color: #666;">Click link to select manually</span>
+                </div>
+            </div>
+            <div class="copy-success" id="copySuccess" style="display: none;">✅ Copied to clipboard!</div>
+            <p style="color: #666; font-size: 0.9rem; margin-top: 15px; text-align: center;">
+                Share this link with your special someone! They'll see your beautiful letter when they open it. 💕
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // File input handlers
+        document.getElementById('image').addEventListener('change', function () {
+            const fileName = this.files[0] ? this.files[0].name : '';
+            document.getElementById('imageName').textContent = fileName ? `📁 ${fileName}` : '';
+        });
+
+        document.getElementById('audio').addEventListener('change', function () {
+            const file = this.files[0];
+            const fileName = file ? file.name : '';
+            document.getElementById('audioName').textContent = fileName ? `📁 ${fileName}` : '';
+
+            const trimUI = document.getElementById('audioTrimUI');
+            const preview = document.getElementById('audioPreview');
+
+            if (file) {
+                const url = URL.createObjectURL(file);
+                preview.src = url;
+                trimUI.style.display = 'block';
+
+                document.getElementById('startTime').value = '';
+                document.getElementById('endTime').value = '';
+
+                preview.onloadedmetadata = function () {
+                    const duration = Math.floor(preview.duration);
+                    document.getElementById('endTime').max = duration;
+                    document.getElementById('startTime').max = duration;
+                    document.getElementById('endTime').placeholder = 'Max: ' + duration;
+                };
+            } else {
+                trimUI.style.display = 'none';
+                preview.src = '';
+            }
+        });
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Generate a unique ID for the letter
+        function generateLetterId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        // Check if data will fit in localStorage
+        function willDataFitInStorage(dataString) {
+            const dataSize = new Blob([dataString]).size;
+            // Try to store a test item to see if it fits
+            const testKey = 'test_' + Date.now();
+            try {
+                localStorage.setItem(testKey, dataString);
+                localStorage.removeItem(testKey);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function generateLink() {
+            const message = document.getElementById('message').value.trim();
+            const imageFile = document.getElementById('image').files[0];
+            const audioFile = document.getElementById('audio').files[0];
+
+            if (!message) {
+                alert('Please write a message!');
+                return;
+            }
+
+            // Check file sizes (localStorage limit is usually 5-10MB)
+            // Note: We now check total data size instead of individual files
+
+            try {
+                const btn = event.target;
+                btn.disabled = true;
+                btn.innerHTML = 'Generating Link<span class="loading"></span>';
+
+                let data = {
+                    msg: message,
+                    img: '',
+                    aud: '',
+                    start: document.getElementById('startTime') ? parseInt(document.getElementById('startTime').value) || 0 : 0,
+                    end: document.getElementById('endTime') ? parseInt(document.getElementById('endTime').value) || null : null
+                };
+
+                if (imageFile) {
+                    data.img = await fileToBase64(imageFile);
+                }
+
+                if (audioFile) {
+                    data.aud = await fileToBase64(audioFile);
+                }
+
+                const letterId = generateLetterId();
+                const dataString = JSON.stringify(data);
+
+                let shareId = letterId;
+                let isGlobal = false;
+
+                // Try saving to cloud storage first (Bytebin)
+                try {
+                    btn.innerHTML = 'Uploading Media<span class="loading"></span>';
+                    const response = await fetch('https://bytebin.lucko.me/post', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: dataString
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        shareId = result.key;
+                        isGlobal = true;
+                    }
+                } catch (e) {
+                    console.error('Failed to save to cloud:', e);
+                }
+
+                // Try to store the letter data in localStorage fallback
+                let localSaved = false;
+                try {
+                    localStorage.setItem('letter_' + shareId, dataString);
+                    localSaved = true;
+                } catch (e) {
+                    localSaved = false;
+                }
+
+                // Generate a short URL using ID
+                let url = window.location.origin + window.location.pathname.replace('sender.html', 'receiver.html') + '?id=' + shareId;
+
+                // If both fail, show error
+                if (!isGlobal && !localSaved) {
+                    alert('Error: Unable to save letter data. File might be too large or offline.');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Generate Link 🔗';
+                    return;
+                }
+
+                document.getElementById('linkText').textContent = url;
+                document.getElementById('linkLength').textContent = url.length + ' characters (short ID link)';
+                document.getElementById('resultSection').classList.add('show');
+
+                btn.disabled = false;
+                btn.innerHTML = 'Generate Link 🔗';
+            } catch (error) {
+                alert('Error generating link: ' + error.message);
+                event.target.disabled = false;
+                event.target.innerHTML = 'Generate Link 🔗';
+            }
+        }
+
+        function copyLink() {
+            const link = document.getElementById('linkText').textContent;
+            navigator.clipboard.writeText(link).then(() => {
+                const successMsg = document.getElementById('copySuccess');
+                successMsg.style.display = 'block';
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy: ' + err);
+            });
+        }
+
+        function selectLink() {
+            const linkText = document.getElementById('linkText');
+            const range = document.createRange();
+            range.selectNodeContents(linkText);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }
+
+        // Auto-select link text when clicked
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('linkText').addEventListener('click', selectLink);
+        });
+
+        function clearForm() {
+            document.getElementById('message').value = '';
+            document.getElementById('image').value = '';
+            document.getElementById('audio').value = '';
+            document.getElementById('imageName').textContent = '';
+            document.getElementById('audioName').textContent = '';
+            if (document.getElementById('startTime')) document.getElementById('startTime').value = '';
+            if (document.getElementById('endTime')) document.getElementById('endTime').value = '';
+            if (document.getElementById('audioTrimUI')) document.getElementById('audioTrimUI').style.display = 'none';
+            if (document.getElementById('audioPreview')) document.getElementById('audioPreview').src = '';
+            document.getElementById('resultSection').classList.remove('show');
+        }
+    </script>
+</body>
+
+</html>
